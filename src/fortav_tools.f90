@@ -83,14 +83,20 @@ contains
         integer, intent(in) :: width, height
         integer(int32), allocatable, intent(out) :: frames(:, :, :)
         integer, intent(out) :: n
-        integer :: each, k
+        integer :: each, k, i, j, p
         each = 4 * width * height
         n = 0
         if (each > 0) n = len(bytes) / each
         allocate (frames(width, height, n))
         do k = 1, n
-            frames(:, :, k) = reshape(transfer(bytes((k - 1) * each + 1:k * each), 0_int32, width * height), &
-                [width, height])
+            p = (k - 1) * each
+            do j = 1, height
+                do i = 1, width
+                    frames(i, j, k) = ior(ior(iachar(bytes(p + 1:p + 1)), ishft(iachar(bytes(p + 2:p + 2)), 8)), &
+                        ior(ishft(iachar(bytes(p + 3:p + 3)), 16), ishft(iachar(bytes(p + 4:p + 4)), 24)))
+                    p = p + 4
+                end do
+            end do
         end do
     end subroutine av_frames
 
