@@ -5,7 +5,7 @@ module fortav_tools
     !! and that play a file's sound, where they are installed, and the
     !! frames cut from what the first prints. Running them is the caller's
     !! (fortui's process_start, say), so fortav itself starts nothing.
-    use iso_fortran_env, only: int8, int32
+    use iso_fortran_env, only: int32
     implicit none
     private
 
