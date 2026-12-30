@@ -3,7 +3,7 @@
 <a href="https://fortran-lang.org/"><img src="https://raw.githubusercontent.com/fortran-lang/assets/cc6fafc67918ea2daef46b965dcec67ed19ef585/powered_by_fortran/wide/powered_by_Fortran_wide.svg" alt="Powered by Fortran" width="240"></a>
 
 Video and sound files in Fortran, for the slide shows of
-[fortoffice](https://github.com/lazy-fortran/fortoffice).
+fortoffice.
 
 | Part | What it does | How |
 |---|---|---|
